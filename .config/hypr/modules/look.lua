@@ -5,15 +5,17 @@ hl.config({
     border_size = 2,
     layout      = "dwindle",
     col         = {
-      active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-      inactive_border = "rgba(595959aa)",
+      active_border   = "rgba(89b4faff)",
+      inactive_border = "rgba(595959aa)"
     },
-  },
+ },
 
   decoration = {
-    rounding = 8,
-    blur     = { enabled = false },
-    shadow   = { enabled = false },
+    dim_inactive = true,
+    dim_strength = 0.20,
+    rounding     = 8,
+    blur         = { enabled = false },
+    shadow       = { enabled = false },
   },
 
   animations = { enabled = true },  
