@@ -1,0 +1,36 @@
+local apps = require("modules.programs")
+local mod = "SUPER"
+
+-- Apps
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd(apps.terminal))
+hl.bind(mod .. " + F", hl.dsp.exec_cmd(apps.files))
+hl.bind(mod .. " + Space", hl.dsp.exec_cmd(apps.menu))
+hl.bind(mod .. " + B", hl.dsp.exec_cmd(apps.browser))
+
+-- Windows
+hl.bind(mod .. " + W", hl.dsp.window.close())
+hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + M", hl.dsp.exit())
+hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+  hl.bind(mod .. " + " .. dir, hl.dsp.focus({ direction = dir }))
+end
+
+for i = 1, 10 do
+  local key = i % 10
+  hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+  hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+-- Volume and brightness keys
+local function media(key, cmd)
+  hl.bind(key, hl.dsp.exec_cmd(cmd), { locked = true, repeating = true })
+end
+
+media("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+")
+media("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
+media("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+media("XF86MonBrightnessUp", "brightnessctl set 5%+")
+media("XF86MonBrightnessDown", "brightnessctl set 5%-")
