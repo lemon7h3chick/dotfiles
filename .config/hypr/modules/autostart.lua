@@ -9,3 +9,6 @@ hl.config({
     disable_hyprland_logo   = true,
   },
 })
+
+hl.exec_cmd("wl-paste --type text --watch cliphist store")
+hl.exec_cmd("wl-paste --type image --watch cliphist store")
