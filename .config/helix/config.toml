@@ -1,0 +1,7 @@
+theme = "mocha_transparent"
+
+[editor]
+line-number = "relative"
+
+[editor.file-picker]
+hidden = false
