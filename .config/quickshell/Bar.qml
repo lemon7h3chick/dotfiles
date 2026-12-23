@@ -2,6 +2,8 @@ import Quickshell
 import QtQuick
 import Quickshell.Hyprland
 import Quickshell.Io
+import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
 
 Variants {
     model: Quickshell.screens
@@ -17,6 +19,45 @@ Variants {
         }
         implicitHeight: 30
         color: "#1e1e2e"
+
+        // Workspaces
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            Repeater {
+                model: 10
+
+                Rectangle {
+                    id: ws
+                    required property int index
+                    readonly property int wsId: index + 1
+                    readonly property bool active: Hyprland.focusedWorkspace?.id === wsId
+                    readonly property bool used: Hyprland.workspaces.values.some(w => w.id === wsId && w.toplevels.values.length > 0)
+
+                    width: 24
+                    height: 22
+                    radius: 6
+                    visible: wsId <= 5 || used || active
+                    color: active ? "#89b4fa" : "transparent"
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: ws.wsId
+                        color: ws.active ? "#1e1e2e" : ws.used ? "#cdd6f4" : "#585b70"
+                        font.family: "JetBrainsMono Nerd Font"
+                        font.pixelSize: 13
+                    }
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${ws.wsId} })`)
+                    }
+                }
+            }
+        }
 
         // Clock
         SystemClock {
