@@ -121,5 +121,60 @@ Variants {
             font.pixelSize: 14
 
         }
+        
+        // Lets Quickshell read the speaker's volume
+        PwObjectTracker {
+            objects: [ Pipewire.defaultAudioSink ]
+        }
+
+        // Volume and battery
+        Row {
+            anchors.right: parent.right
+            anchors.rightMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 16
+
+            Text {
+                readonly property var audio: Pipewire.defaultAudioSink?.audio
+                readonly property int vol: audio ? Math.round(audio.volume * 100) : 0
+
+                text: !audio ? ""
+                      : audio.muted ? "\ueee8  muted"
+                      : (vol === 0 ? "\uf026 " : vol < 50 ? "\uf027 " : "\uf028  ")
+                        + vol + "%"
+                color: "#cdd6f6"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 14
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: if (parent.audio) parent.audio.muted = !parent.audio.muted
+                    onWheel: wheel => {
+                        if (!parent.audio) return
+                        const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05
+                        parent.audio.volume = Math.max(0, Math.min(1, parent.audio.volume + step))
+                    }
+                }
+            }
+            Text {
+                readonly property var battery: UPower.displayDevice
+                readonly property int pct: Math.round(battery.percentage * 100)
+                readonly property bool charging: battery.state === UPowerDeviceState.Charging
+
+                readonly property var chargingIcons: [0xF089F, 0xF089C, 0xF0086, 0xF0087, 0xF0088,
+                                                      0xF089D, 0xF0089, 0xF089E, 0xF008A, 0xF008B, 0xF0085]
+                readonly property var normalIcons: [0xF008E, 0xF007A, 0xF007B, 0xF007C, 0xF007D,
+                                                    0xF007E, 0xF007F, 0xF0080, 0xF0081, 0xF0082, 0xF0079]
+
+                readonly property int step: Math.max(0, Math.min(10, Math.floor(pct / 10)))
+
+                visible: battery.isLaptopBattery
+                text: String.fromCodePoint(charging ? chargingIcons[step] : normalIcons[step])
+                      + " " + pct + "%"
+                color: "#cdd6f6"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 14
+            }
+        }
     }
 }
