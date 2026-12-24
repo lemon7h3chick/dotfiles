@@ -1,6 +1,6 @@
 return {
   terminal = "foot",
   files = "foot yazi",
-  menu = "fuzzel",
+  menu = "qs ipc call launcher toggle",
   browser = "zen-browser",
 }
