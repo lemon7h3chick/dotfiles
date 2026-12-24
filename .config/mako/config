@@ -3,3 +3,4 @@ text-color=#cdd6f4
 border-color=#89b4fa
 border-size=2
 border-radius=8
+default-timeout=3500
