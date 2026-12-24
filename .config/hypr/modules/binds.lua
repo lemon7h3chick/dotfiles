@@ -43,3 +43,6 @@ hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | 
 -- Universal copy and paste
 hl.bind(mod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "Insert", window = "activewindow" }))
 hl.bind(mod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert", window = "activewindow" }))
+
+-- Screenshot
+hl.bind("Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
