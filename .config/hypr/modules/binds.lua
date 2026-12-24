@@ -3,14 +3,15 @@ local mod = "SUPER"
 
 -- Apps
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(apps.terminal))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd(apps.files))
 hl.bind(mod .. " + Space", hl.dsp.exec_cmd(apps.menu))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd(apps.files))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd(apps.browser))
+hl.bind(mod .. " + M", hl.dsp.exec_cmd(apps.music))
 
 -- Windows
 hl.bind(mod .. " + W", hl.dsp.window.close())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + M", hl.dsp.exit())
+hl.bind(mod .. " + ESCAPE", hl.dsp.exit())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
