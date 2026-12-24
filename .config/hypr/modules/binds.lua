@@ -10,7 +10,7 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd(apps.music))
 
 -- Windows
 hl.bind(mod .. " + W", hl.dsp.window.close())
-hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + ESCAPE", hl.dsp.exit())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
@@ -39,3 +39,7 @@ media("XF86MonBrightnessDown", "brightnessctl set 5%-")
 
 -- Clipboard
 hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+
+-- Universal copy and paste
+hl.bind(mod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "Insert", window = "activewindow" }))
+hl.bind(mod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert", window = "activewindow" }))
