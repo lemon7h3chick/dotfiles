@@ -104,11 +104,13 @@ Variants {
             anchors.leftMargin: 75
             anchors.verticalCenter: time.verticalCenter
 
-             readonly property var mem: {
-                    const data = meminfo.text()
-                    const total = Number(data.match(/MemTotal:\s+(\d+)/)?.[1] ?? 0)
-                    const free = Number(data.match(/MemAvailable:\s+(\d+)/)?.[1] ?? 0)
-                    return { total: total, used: total - free }
+            readonly property var mem: {
+                const data = meminfo.text()
+                const get = key => Number(data.match(new RegExp("^" + key + ":\\s+(\\d+)", "m"))?.[1] ?? 0)
+                const total = get("MemTotal")
+                const used = total - get("MemFree") - get("Buffers")
+                             - get("Cached") - get("SReclaimable") + get("Shmem")
+                return { total: total, used: used }
             }
             readonly property int used: mem.total ? Math.round(mem.used / mem.total * 100) : 0
 
