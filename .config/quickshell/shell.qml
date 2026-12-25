@@ -4,4 +4,5 @@ ShellRoot {
     Bar {}   
     Launcher {}
     PowerMenu {}
+    Notifications {}
 }
