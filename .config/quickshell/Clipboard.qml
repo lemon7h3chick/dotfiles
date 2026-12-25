@@ -77,19 +77,45 @@ PanelWindow {
             clip: true
             model: clip.results
 
+
             delegate: Rectangle {
+                id: row
                 required property string modelData
                 required property int index
+                readonly property bool isImage: /\[\[ binary data .*(png|jpe?g|bmp|webp|gif) \d+x\d+/.test(modelData)
+                readonly property string thumb: Quickshell.env("XDG_RUNTIME_DIR")
+                                                + "/clip-" + modelData.split("\t")[0]
+
                 width: list.width
-                height: 32
+                height: isImage ? 110 : 32
                 radius: 6
                 color: ListView.isCurrentItem ? "#313244" : "transparent"
                 Behavior on color { ColorAnimation { duration: 120 } }
 
+                // Turns the history entry back into an image file
+                Process {
+                    running: row.isImage
+                    command: ["sh", "-c", 'umask 077; printf "%s\\n" "$1" | cliphist decode > "$2"',
+                              "sh", row.modelData, row.thumb]
+                    onExited: preview.source = "file://" + row.thumb
+                }
+
+                Image {
+                    id: preview
+                    visible: row.isImage
+                    anchors { fill: parent; margins: 6 }
+                    fillMode: Image.PreserveAspectFit
+                    horizontalAlignment: Image.AlignLeft
+                    sourceSize.height: 200
+                    asynchronous: true
+                    cache: false
+                }
+
                 Text {
+                    visible: !row.isImage
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: Text.AlignVCenter
-                    text: modelData.slice(modelData.indexOf("\t") + 1)
+                    text: row.modelData.slice(row.modelData.indexOf("\t") + 1)
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     color: "#cdd6f4"
@@ -100,10 +126,10 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onPositionChanged: list.currentIndex = index
-                    onClicked: clip.pick(modelData)
+                    onPositionChanged: list.currentIndex = row.index
+                    onClicked: clip.pick(row.modelData)
                 }
-            }
+            }            
         }
     }
 }
