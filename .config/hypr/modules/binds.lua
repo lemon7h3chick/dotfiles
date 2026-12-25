@@ -11,7 +11,7 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd(apps.music))
 -- Windows
 hl.bind(mod .. " + W", hl.dsp.window.close())
 hl.bind(mod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + ESCAPE", hl.dsp.exit())
+hl.bind(mod .. " + SHIFT + L", hl.dsp.exit())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -49,3 +49,6 @@ hl.bind("Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
 
 -- Lock
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+
+-- Power Menu
+hl.bind(mod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call power toggle"))
