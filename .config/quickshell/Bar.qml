@@ -10,6 +10,7 @@ Variants {
     model: Quickshell.screens
     
     PanelWindow {
+        id: panel
         required property var modelData
         screen: modelData
 
@@ -85,6 +86,17 @@ Variants {
             color: "#cdd6f6"
             font.family: "JetBrainsMono Nerd Font"
             font.pixelSize: 14
+            
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: calendar.toggle(parent)
+            }
+        }
+
+        Calendar {
+            id: calendar
+            bar: panel
         }
 
         FileView {
