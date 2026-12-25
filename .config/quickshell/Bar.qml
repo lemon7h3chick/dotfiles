@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
+import Quickshell.Bluetooth
 
 Variants {
     model: Quickshell.screens
@@ -131,10 +132,29 @@ Variants {
 
         // Volume and battery
         Row {
+            id: rightSide
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             spacing: 16
+
+            property string ssid: ""
+
+            Process {
+                id: wifi
+                command: ["sh", "-c", 'd=$(ls /sys/class/net | grep ^wl | head -n1); iw dev "$d" link | sed -n "s/^[[:space:]]*SSID: //p"']
+                running: true
+                stdout: StdioCollector {
+                    onStreamFinished: rightSide.ssid = text.trim()
+                }
+            }
+
+            Timer {
+                interval: 5000
+                running: true
+                repeat: true
+                onTriggered: wifi.running = true
+            }
 
             Text {
                 readonly property var audio: Pipewire.defaultAudioSink?.audio
@@ -158,6 +178,51 @@ Variants {
                     }
                 }
             }
+
+            // Bluetooth: left-click to manage, right-click on/off
+            Text {
+                readonly property var adapter: Bluetooth.defaultAdapter
+                readonly property var connected: Bluetooth.devices.values.filter(d => d.connected)
+
+                visible: adapter !== null
+                text: !adapter?.enabled ? String.fromCodePoint(0xF00B2)
+                      : connected.length ? String.fromCodePoint(0xF00B1) + " " + connected[0].name
+                      : String.fromCodePoint(0xF00AF)
+                textFormat: Text.PlainText
+                color: "#cdd6f6"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 14
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    onClicked: mouse => {
+                        if (mouse.button === Qt.RightButton && parent.adapter)
+                            parent.adapter.enabled = !parent.adapter.enabled
+                        else
+                            Quickshell.execDetached(["foot", "bluetui"])
+                    }
+                }
+            }
+
+            // Wi-Fi: click to manage
+            Text {
+                text: rightSide.ssid ? String.fromCodePoint(0xF05A9) + " " + rightSide.ssid
+                             : String.fromCodePoint(0xF05AA)
+                textFormat: Text.PlainText
+                color: "#cdd6f6"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 14
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Quickshell.execDetached(["foot", "sh", "-c",
+                        "if systemctl is-active -q NetworkManager; then nmtui; else impala; fi"])
+                }
+            }
+
             Text {
                 readonly property var battery: UPower.displayDevice
                 readonly property int pct: Math.round(battery.percentage * 100)
