@@ -84,6 +84,9 @@ PanelWindow {
 
                 MouseArea {
                     anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onPositionChanged: list.currentIndex = index
                     onClicked: launcher.run(modelData)
                 }
             }
