@@ -2,6 +2,15 @@ theme = "mocha_transparent"
 
 [editor]
 line-number = "relative"
+cursorline = true
+bufferline = "multiple"
+color-modes = true
+
+[editor.indent-guides]
+render = true
+
+[editor.soft-wrap]
+enable = true
 
 [editor.file-picker]
 hidden = false
