@@ -51,3 +51,6 @@ hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
 -- Power Menu
 hl.bind(mod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call power toggle"))
+
+-- Wallpaper
+hl.bind(mod .. " + CTRL + SPACE", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))

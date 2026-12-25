@@ -7,4 +7,5 @@ ShellRoot {
     Notifications {}
     Clipboard {}
     Osd {}
+    Wallpapers {}
 }
