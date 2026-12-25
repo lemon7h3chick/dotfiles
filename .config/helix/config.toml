@@ -5,6 +5,7 @@ line-number = "relative"
 cursorline = true
 bufferline = "multiple"
 color-modes = true
+rainbow-brackets = true
 
 [editor.indent-guides]
 render = true
