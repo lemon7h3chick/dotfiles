@@ -5,6 +5,7 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import Quickshell.Bluetooth
+import Quickshell.Wayland
 
 Variants {
     model: Quickshell.screens
@@ -142,6 +143,11 @@ Variants {
             objects: [ Pipewire.defaultAudioSink ]
         }
 
+	IdleInhibitor {
+            window: panel
+            enabled: coffee.awake
+        }
+
         // Volume and battery
         Row {
             id: rightSide
@@ -167,6 +173,24 @@ Variants {
                 repeat: true
                 onTriggered: wifi.running = true
             }
+
+	    // Stay awake
+            Text {
+                id: coffee
+                property bool awake: false
+
+                text: String.fromCodePoint(awake ? 0xF0176 : 0xF06CA)
+                color: awake ? "#f38ba8" : "#585b70"
+		
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 16
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: coffee.awake = !coffee.awake
+                }
+            }  
 
             Text {
                 readonly property var audio: Pipewire.defaultAudioSink?.audio
