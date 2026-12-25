@@ -46,3 +46,6 @@ hl.bind(mod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert", wi
 
 -- Screenshot
 hl.bind("Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
+
+-- Lock
+hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
