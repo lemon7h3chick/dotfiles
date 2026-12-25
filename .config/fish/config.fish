@@ -8,6 +8,10 @@ if status is-interactive
     alias lt "eza --tree --level=2 --icons"
     alias cat bat
 
+    alias ls "eza --icons=auto"
+    alias ll "eza -la --icons=auto --git"
+    alias lt "eza --tree --level=2 --icons=auto"
+
     abbr -a gs "git status"
     abbr -a reload "hyprctl reload"
 
