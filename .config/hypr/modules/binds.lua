@@ -31,12 +31,11 @@ local function media(key, cmd)
   hl.bind(key, hl.dsp.exec_cmd(cmd), { locked = true, repeating = true })
 end
 
-media("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+")
-media("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
-media("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
-media("XF86MonBrightnessUp", "brightnessctl set 5%+")
-media("XF86MonBrightnessDown", "brightnessctl set 5%-")
-
+media("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && qs ipc call osd volume")
+media("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qs ipc call osd volume")
+media("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call osd volume")
+media("XF86MonBrightnessUp", "brightnessctl set 5%+ && qs ipc call osd light")
+media("XF86MonBrightnessDown", "brightnessctl set 5%- && qs ipc call osd light")
 -- Clipboard
 hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 

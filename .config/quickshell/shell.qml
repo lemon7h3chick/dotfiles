@@ -6,4 +6,5 @@ ShellRoot {
     PowerMenu {}
     Notifications {}
     Clipboard {}
+    Osd {}
 }
