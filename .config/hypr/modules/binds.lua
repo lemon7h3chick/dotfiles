@@ -38,7 +38,7 @@ media("XF86MonBrightnessUp", "brightnessctl set 5%+")
 media("XF86MonBrightnessDown", "brightnessctl set 5%-")
 
 -- Clipboard
-hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
 -- Universal copy and paste
 hl.bind(mod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "Insert", window = "activewindow" }))

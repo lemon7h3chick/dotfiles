@@ -5,4 +5,5 @@ ShellRoot {
     Launcher {}
     PowerMenu {}
     Notifications {}
+    Clipboard {}
 }
