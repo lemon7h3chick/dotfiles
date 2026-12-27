@@ -54,3 +54,15 @@ hl.bind(mod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call power toggle"))
 
 -- Wallpaper
 hl.bind(mod .. " + CTRL + SPACE", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
+
+local function resize(x, y)
+  return hl.dsp.window.resize({ x = x, y = y, relative = true })
+end
+
+-- Width: Super + minus / equal (the + key)
+hl.bind("SUPER + minus", resize(-40, 0), { repeating = true })
+hl.bind("SUPER + equal", resize(40, 0),  { repeating = true })
+
+-- Height: add Shift
+hl.bind("SUPER + SHIFT + minus", resize(0, -40), { repeating = true })
+hl.bind("SUPER + SHIFT + equal", resize(0, 40),  { repeating = true })
