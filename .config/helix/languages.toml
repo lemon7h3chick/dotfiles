@@ -1,2 +1,31 @@
 [language-server.qmlls]
 command = "qmlls6"
+
+[language-server.scls]
+command = "simple-completion-language-server"
+
+[language-server.scls.config]
+feature_snippets = true
+feature_words = false
+
+[language-server.emmet]
+command = "emmet-language-server"
+args = ["--stdio"]
+
+[[language]]
+name = "html"
+language-servers = ["scls", "emmet", "vscode-html-language-server"]
+formatter = { command = "oxfmt", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
+
+[[language]]
+name = "css"
+language-servers = ["scls", "vscode-css-language-server"]
+formatter = { command = "oxfmt", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
+
+[[language]]
+name = "javascript"
+language-servers = ["scls", "typescript-language-server"]
+formatter = { command = "oxfmt", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
