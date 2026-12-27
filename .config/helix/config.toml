@@ -6,6 +6,7 @@ cursorline = true
 bufferline = "multiple"
 color-modes = true
 rainbow-brackets = true
+rulers = [100]
 
 [editor.indent-guides]
 render = true
@@ -15,3 +16,16 @@ enable = true
 
 [editor.file-picker]
 hidden = false
+
+[keys.insert]
+j = { k = "normal_mode" }
+S-tab = "goto_prev_tabstop"
+
+[keys.normal]
+C-y = [
+  ':sh rm -f /tmp/yazi-pick',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/yazi-pick',
+  ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/yazi-pick}',
+  ':redraw',
+]
